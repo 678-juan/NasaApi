@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explora la imagen astronómica del día usando la NASA API." />
+    <title>NASA Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <main class="shell">
+      <section class="hero card">
+        <div class="hero-copy">
+          <span class="eyebrow">NASA API</span>
+          <h1>Explora el universo desde una sola página.</h1>
+          <p>
+            Consulta la imagen astronómica del día, cambia la fecha y mira la explicación oficial de la NASA.
+          </p>
+          <div class="hero-badges">
+            <span>Imagen del día</span>
+            <span>Fecha personalizada</span>
+            <span>API pública</span>
+          </div>
+        </div>
+
+        <form class="controls" id="apod-form">
+          <label>
+            Fecha
+            <input id="apod-date" type="date" />
+          </label>
+
+          <div class="control-row">
+            <button type="submit">Cargar contenido</button>
+            <button type="button" id="today-btn" class="secondary">Hoy</button>
+          </div>
+
+          <p class="hint">La clave de la NASA API ya está configurada en la página.</p>
+        </form>
+      </section>
+
+      <section class="card content-grid">
+        <div class="media-panel">
+          <div class="status" id="status">Listo para buscar una imagen.</div>
+          <div class="media-frame" id="media-frame">
+            <div class="placeholder">
+              <div class="placeholder-icon">✦</div>
+              <p>Selecciona una fecha y pulsa “Cargar contenido”.</p>
+            </div>
+          </div>
+        </div>
+
+        <article class="details-panel">
+          <div class="meta">
+            <span id="media-type">Tipo de medio</span>
+            <span id="apod-date-label">Sin fecha</span>
+          </div>
+          <h2 id="title">Imagen astronómica del día</h2>
+          <p id="explanation">
+            La descripción aparecerá aquí cuando consultes la NASA API.
+          </p>
+          <a id="source-link" href="#" target="_blank" rel="noopener noreferrer" class="source-link" hidden>
+            Ver fuente original
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
