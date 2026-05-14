@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Historial de búsquedas del usuario en NASA Explorer." />
+    <meta name="description" content="Historial de intentos del mini juego en NASA Explorer." />
     <title>Mi Historial - NASA Explorer</title>
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/historial.css" />
 </head>
 <body>
     <script>
@@ -32,31 +31,25 @@
     <main class="shell">
         <section class="historial-header card">
             <div class="historial-title">
-                <h1>Historial de Búsquedas</h1>
-                <p id="user-info" class="user-info">Inicia sesión para ver tu historial</p>
+                <h1>Historial del Quiz</h1>
+                <p id="user-info" class="user-info">Inicia sesión para ver tus intentos</p>
             </div>
             <div class="historial-controls">
-                <button id="limpiar-btn" class="secondary" disabled>Limpiar Historial</button>
                 <a href="index.html" class="btn-link">← Volver al inicio</a>
             </div>
-        </section>
-
-        <section class="historial-grouping">
-            <label>Ver agrupado por:</label>
-            <button class="grouping-btn active" data-group="total">Todo el tiempo</button>
-            <button class="grouping-btn" data-group="mes">Este mes</button>
-            <button class="grouping-btn" data-group="semana">Esta semana</button>
         </section>
 
         <section class="historial-content">
             <div id="lista-historial" class="historial-list">
                 <div class="empty-state">
-                    <p>Cargando historial...</p>
+                    <p>Cargando intentos...</p>
                 </div>
             </div>
         </section>
     </main>
 
-    <script src="js/historial.js"></script>
+    <script src="js/registrador.js"></script>
+    <script src="js/usuario.js"></script>
+    <script src="js/historial.js?v=4"></script>
 </body>
 </html>

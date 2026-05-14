@@ -9,10 +9,8 @@
   </head>
   <body>
     <script>
-      // Verificar si el usuario está logueado
-      if (!localStorage.getItem('nasa_username')) {
-        window.location.href = 'login.html';
-      }
+      // Si no hay usuario, permitir jugar como invitado; el historial requiere login.
+      // El menú mostrará opciones de iniciar sesión/registrarse.
     </script>
     <div class="bg-orb bg-orb-1"></div>
     <div class="bg-orb bg-orb-2"></div>
@@ -32,76 +30,27 @@
       </div>
     </div>
 
-    <div class="points-display" id="pantalla-puntos" title="Tus puntos">
-      Puntos: <span id="contador-puntos">0</span>
-    </div>
-
     <main class="shell">
-      <section class="hero card">
-        <div class="hero-copy">
+      <section class="card game game-page" id="game-section">
+        <div class="game-header">
           <span class="eyebrow">NASA API</span>
-          <h1>Explora el universo desde una sola página.</h1>
-          <p>
-            Consulta la imagen astronómica del día, cambia la fecha y mira la explicación oficial de la NASA.
-          </p>
-          <div class="hero-badges">
-            <span>Imagen del día</span>
-            <span>Fecha personalizada</span>
-            <span>API pública</span>
-          </div>
+          <h1>Mini‑juego: Acierta la imagen</h1>
+          <p id="game-instructions">Pulsa "Iniciar juego" para empezar una partida de 8 rondas. Elige la imagen que corresponde al título mostrado.</p>
         </div>
-
-        <form class="controls" id="formulario-apod">
-          <label>
-            Fecha
-            <input id="fecha-apod" type="date" />
-          </label>
-
+        <div class="game-controls">
+          <div id="game-target" class="game-target">Título: <strong id="game-titulo">—</strong></div>
+          <div id="game-choices" class="game-choices"></div>
           <div class="control-row">
-            <button type="submit">Cargar contenido</button>
-            <button type="button" id="boton-hoy" class="secondary">Hoy</button>
+            <button id="game-start" class="boton-iniciar">Iniciar juego</button>
           </div>
-
-          <p class="hint">La clave de la NASA API ya está configurada en la página.</p>
-        </form>
-      </section>
-
-      <section class="card content-grid">
-        <div class="media-panel">
-          <div class="estado" id="estado">Listo para buscar una imagen.</div>
-          <div class="marco-media" id="marco-media">
-            <div class="placeholder">
-              <div class="placeholder-icon">APOD</div>
-              <p>Selecciona una fecha y pulsa “Cargar contenido”.</p>
-            </div>
-          </div>
+          <p id="game-feedback" class="hint"></p>
         </div>
-
-        <article class="details-panel">
-          <!--
-               SECCION: INFORMACION Y LIKE
-               Boton para guardar en BD el evento (titulo + fecha) elegido.
-                -->
-          <div class="meta">
-            <span id="tipo-media">Tipo de medio</span>
-            <span id="etiqueta-fecha-apod">Sin fecha</span>
-          </div>
-          <h2 id="titulo-evento">Imagen astronómica del día</h2>
-          <p id="explicacion-evento">
-            La descripción aparecerá aquí cuando consultes la NASA API.
-          </p>
-          <div class="like-actions">
-            <button type="button" id="boton-me-gusta" class="secondary" disabled>Me gusta esta fecha</button>
-            <p id="estado-me-gusta" class="save-status">Aún no has guardado ninguna fecha.</p>
-          </div>
-          <a id="enlace-fuente" href="#" target="_blank" rel="noopener noreferrer" class="source-link" hidden>
-            Ver fuente original
-          </a>
-        </article>
       </section>
     </main>
     
 
-    <script src="js/script.js"></script>
+    <script src="js/registrador.js"></script>
+    <script src="js/usuario.js"></script>
+    <script src="js/juego.js"></script>
   </body>
 </html>
