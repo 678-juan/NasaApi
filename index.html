@@ -5,11 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Explora la imagen astronómica del día usando la NASA API." />
     <title>NASA Explorer</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <script>
+      // Verificar si el usuario está logueado
+      if (!localStorage.getItem('nasa_username')) {
+        window.location.href = 'login.html';
+      }
+    </script>
     <div class="bg-orb bg-orb-1"></div>
     <div class="bg-orb bg-orb-2"></div>
+
+    <div class="user-fab" aria-hidden="false">
+      <button id="boton-usuario" aria-haspopup="true" aria-expanded="false" title="Usuario">U</button>
+      <div class="menu-usuario" id="menu-usuario" hidden>
+        <div id="usuario-no-logueado" class="auth-links">
+          <a href="login.html" class="dropdown-link">Iniciar sesión</a>
+          <a href="register.html" class="dropdown-link">Crear cuenta</a>
+        </div>
+        <div id="usuario-logueado" class="user-menu" hidden>
+          <div class="nombre-usuario" id="nombre-usuario"></div>
+          <a href="historial.html" class="dropdown-link">Mi historial</a>
+          <button id="boton-cerrar-sesion" class="dropdown-link logout-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="points-display" id="pantalla-puntos" title="Tus puntos">
+      Puntos: <span id="contador-puntos">0</span>
+    </div>
 
     <main class="shell">
       <section class="hero card">
@@ -26,15 +51,15 @@
           </div>
         </div>
 
-        <form class="controls" id="apod-form">
+        <form class="controls" id="formulario-apod">
           <label>
             Fecha
-            <input id="apod-date" type="date" />
+            <input id="fecha-apod" type="date" />
           </label>
 
           <div class="control-row">
             <button type="submit">Cargar contenido</button>
-            <button type="button" id="today-btn" class="secondary">Hoy</button>
+            <button type="button" id="boton-hoy" class="secondary">Hoy</button>
           </div>
 
           <p class="hint">La clave de la NASA API ya está configurada en la página.</p>
@@ -43,31 +68,40 @@
 
       <section class="card content-grid">
         <div class="media-panel">
-          <div class="status" id="status">Listo para buscar una imagen.</div>
-          <div class="media-frame" id="media-frame">
+          <div class="estado" id="estado">Listo para buscar una imagen.</div>
+          <div class="marco-media" id="marco-media">
             <div class="placeholder">
-              <div class="placeholder-icon">✦</div>
+              <div class="placeholder-icon">APOD</div>
               <p>Selecciona una fecha y pulsa “Cargar contenido”.</p>
             </div>
           </div>
         </div>
 
         <article class="details-panel">
+          <!--
+               SECCION: INFORMACION Y LIKE
+               Boton para guardar en BD el evento (titulo + fecha) elegido.
+                -->
           <div class="meta">
-            <span id="media-type">Tipo de medio</span>
-            <span id="apod-date-label">Sin fecha</span>
+            <span id="tipo-media">Tipo de medio</span>
+            <span id="etiqueta-fecha-apod">Sin fecha</span>
           </div>
-          <h2 id="title">Imagen astronómica del día</h2>
-          <p id="explanation">
+          <h2 id="titulo-evento">Imagen astronómica del día</h2>
+          <p id="explicacion-evento">
             La descripción aparecerá aquí cuando consultes la NASA API.
           </p>
-          <a id="source-link" href="#" target="_blank" rel="noopener noreferrer" class="source-link" hidden>
+          <div class="like-actions">
+            <button type="button" id="boton-me-gusta" class="secondary" disabled>Me gusta esta fecha</button>
+            <p id="estado-me-gusta" class="save-status">Aún no has guardado ninguna fecha.</p>
+          </div>
+          <a id="enlace-fuente" href="#" target="_blank" rel="noopener noreferrer" class="source-link" hidden>
             Ver fuente original
           </a>
         </article>
       </section>
     </main>
+    
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>
